@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -77,5 +77,17 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # A API de artefatos do GitHub às vezes ainda não lista o artefato recém-enviado ("No artifacts named
+      # github-pages were found"), embora o upload tenha dado certo. Por isso: pequena espera antes do deploy
+      # e uma segunda tentativa se a primeira falhar. Se as duas falharem, o job falha de verdade.
+      - name: Aguardar o artefato ficar disponível
+        run: sleep 10
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Aguardar e tentar o deploy de novo
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+      - id: deploy_retry
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
