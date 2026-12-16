@@ -145,7 +145,8 @@ normalidade) e confirmei que a suíte falha em cada um. Essa verificação foi m
   navegador (desktop e celular), com cenários de falha forçados. Também não há teste de contrato que avise quando o
   formato da resposta do CEMADEN, da Defesa Civil ou da ANA mudar.
 - **Não há monitoramento próprio da coleta.** A única sinalização de falha é o aviso de dado velho na tela.
-- **Dependência do agendador do GitHub**, que já se mostrou irregular.
+- **O agendador do GitHub se mostrou irregular**, por isso um cron externo dispara a coleta (ver
+  [agendamento.md](agendamento.md)). O token usado por ele expira e precisa ser renovado.
 - **Fontes sem garantia:** o endpoint do CEMADEN não é documentado e pode mudar; a API da Defesa Civil não declara
   licença de uso.
 - **Cobertura parcial:** 222 dos 497 municípios têm pluviômetro ativo nas duas redes. O mapa mostra a lacuna.
@@ -154,10 +155,7 @@ normalidade) e confirmei que a suíte falha em cada um. Essa verificação foi m
 
 ## O que eu faria a seguir
 
-1. Um gatilho externo para o agendamento, para o dado não depender da regularidade do GitHub. O passo a passo
-   gratuito está em [agendamento.md](agendamento.md).
-2. Testes de contrato contra as fontes reais, para detectar quando o formato de uma resposta mudar, e testes de
+1. Testes de contrato contra as fontes reais, para detectar quando o formato de uma resposta mudar, e testes de
    interface automatizados.
-3. Um alerta próprio quando a coleta falha por mais de um período, além do aviso na tela.
-4. Guardar histórico para mostrar tendência, em vez de só o instante atual.
-5. Uma camada de risco de inundação, condicionada à licença das cartas do Serviço Geológico do Brasil.
+2. Um alerta próprio quando a coleta falha por mais de um período, além do aviso na tela.
+3. Guardar histórico para mostrar tendência, em vez de só o instante atual.
